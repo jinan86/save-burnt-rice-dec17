@@ -35,6 +35,8 @@ def validate(text: str) -> None:
     for number, line in enumerate(lines, start=1):
         if not line.startswith(f"{number}. "):
             raise ValueError(f"step {number} is not numbered")
+        if not line.endswith("."):
+            raise ValueError(f"step {number} does not end with a period")
     text.encode("utf-8")  # raises if not encodable as UTF-8
 
 
